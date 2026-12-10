@@ -79,19 +79,19 @@ function Experience() {
                 style={
                   !isMobile
                     ? {
-                        height:
-                          index === experience.length - 1
-                            ? '200svh'
-                            : `${200 + 100 * index}svh`,
-                        top: index === 0 ? '0px' : '-100svh',
-                      }
+                      height:
+                        index === experience.length - 1
+                          ? '200svh'
+                          : `${200 + 100 * index}svh`,
+                      top: index === 0 ? '0px' : '-100svh',
+                    }
                     : {
-                        height:
-                          index === experience.length - 1
-                            ? '124svh'
-                            : `${200 + 100 * index}svh`,
-                        top: index === 0 ? '0px' : '-62svh',
-                      }
+                      height:
+                        index === experience.length - 1
+                          ? '124svh'
+                          : `${200 + 100 * index}svh`,
+                      top: index === 0 ? '0px' : '-62svh',
+                    }
                 }
                 className={styles.projectsWrap}
               >

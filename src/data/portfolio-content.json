@@ -73,12 +73,12 @@
         },
         {
           "src": "/projects/linklytics/2.png",
-          "tag": "small",
+          "tag": "medium",
           "isRight": false
         },
         {
           "src": "/projects/linklytics/3.png",
-          "tag": "small",
+          "tag": "medium",
           "isRight": true
         },
         {
@@ -115,12 +115,12 @@
         },
         {
           "src": "/projects/resumind/2.png",
-          "tag": "small",
+          "tag": "medium",
           "isRight": false
         },
         {
           "src": "/projects/resumind/3.png",
-          "tag": "small",
+          "tag": "medium",
           "isRight": true
         },
         {
@@ -157,12 +157,12 @@
         },
         {
           "src": "/projects/election-analysis-2024/2.png",
-          "tag": "small",
+          "tag": "medium",
           "isRight": false
         },
         {
           "src": "/projects/election-analysis-2024/3.png",
-          "tag": "small",
+          "tag": "medium",
           "isRight": true
         },
         {
@@ -209,12 +209,12 @@
         },
         {
           "src": "/projects/movie-recommender/2.png",
-          "tag": "small",
+          "tag": "medium",
           "isRight": false
         },
         {
           "src": "/projects/movie-recommender/3.png",
-          "tag": "small",
+          "tag": "medium",
           "isRight": true
         }
       ],
@@ -227,6 +227,7 @@
   ],
   "experience": [
     {
+      "id": "edunet-shell-india",
       "company": "Edunet Foundation & Shell India",
       "image": "/roles/1.png",
       "imageBlur": "/roles/role-1-blur.webp",

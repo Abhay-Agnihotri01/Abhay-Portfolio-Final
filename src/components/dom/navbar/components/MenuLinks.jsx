@@ -30,6 +30,14 @@ function MenuLinks() {
   const menuLinksItemsRef = useRef([]);
   const router = useRouter();
 
+  // Refs are assigned in visual order so the opening timeline staggers every
+  // group from top to bottom, whichever groups are present.
+  const projectsWrapperIndex = menuLinks.length + 1;
+  const firstProjectIndex = projectsWrapperIndex + 1;
+  const contactWrapperIndex = firstProjectIndex + projectsLinks.length;
+  const footerWrapperIndex = contactWrapperIndex + 1;
+  const firstFooterIndex = footerWrapperIndex + 1;
+
   const setupMenuAnimation = (gsapTimeline, refs) => {
     const layout = document?.getElementById('layout');
     const scrollbar = document?.getElementById('scrollbar');
@@ -176,14 +184,14 @@ function MenuLinks() {
           </div>
           <div
             ref={(el) => {
-              menuLinksItemsRef.current[menuLinks.length + 2] = el;
+              menuLinksItemsRef.current[projectsWrapperIndex] = el;
             }}
             className={styles.menuList}
           >
             {projectsLinks.map((link, index) => (
               <div
                 ref={(el) => {
-                  menuLinksItemsRef.current[menuLinks.length + index + 2] = el;
+                  menuLinksItemsRef.current[firstProjectIndex + index] = el;
                 }}
                 key={link.title}
                 className={styles.menuListItem}
@@ -200,18 +208,14 @@ function MenuLinks() {
           </div>
           <div
             ref={(el) => {
-              menuLinksItemsRef.current[
-                menuLinks.length + projectsLinks.length + 3
-              ] = el;
+              menuLinksItemsRef.current[contactWrapperIndex] = el;
             }}
             className={styles.menuList}
           >
             <div
               role="presentation"
               ref={(el) => {
-                menuLinksItemsRef.current[
-                  menuLinks.length + projectsLinks.length + 3
-                ] = el;
+                menuLinksItemsRef.current[contactWrapperIndex] = el;
               }}
               className={styles.menuListItem}
             >
@@ -226,18 +230,14 @@ function MenuLinks() {
           </div>
           <div
             ref={(el) => {
-              menuLinksItemsRef.current[
-                menuLinks.length + projectsLinks.length + 4
-              ] = el;
+              menuLinksItemsRef.current[footerWrapperIndex] = el;
             }}
             className={styles.menuList}
           >
             {footerLinks.map((link, index) => (
               <div
                 ref={(el) => {
-                  menuLinksItemsRef.current[
-                    menuLinks.length + projectsLinks.length + index + 4
-                  ] = el;
+                  menuLinksItemsRef.current[firstFooterIndex + index] = el;
                 }}
                 key={link.title}
                 className={styles.menuListItem}

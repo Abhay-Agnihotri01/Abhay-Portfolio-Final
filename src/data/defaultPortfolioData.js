@@ -55,8 +55,8 @@ const defaultPortfolioData = {
       menuFontColor: '#f0f4f1',
       images: [
         { src: '/projects/linklytics/1.png', tag: 'big', isRight: false },
-        { src: '/projects/linklytics/2.png', tag: 'small', isRight: false },
-        { src: '/projects/linklytics/3.png', tag: 'small', isRight: true },
+        { src: '/projects/linklytics/2.png', tag: 'medium', isRight: false },
+        { src: '/projects/linklytics/3.png', tag: 'medium', isRight: true },
         { src: '/projects/linklytics/4.png', tag: 'big', isRight: false }
       ],
       desc: [
@@ -81,8 +81,8 @@ const defaultPortfolioData = {
       menuFontColor: '#f0f4f1',
       images: [
         { src: '/projects/resumind/1.png', tag: 'big', isRight: false },
-        { src: '/projects/resumind/2.png', tag: 'small', isRight: false },
-        { src: '/projects/resumind/3.png', tag: 'small', isRight: true },
+        { src: '/projects/resumind/2.png', tag: 'medium', isRight: false },
+        { src: '/projects/resumind/3.png', tag: 'medium', isRight: true },
         { src: '/projects/resumind/4.png', tag: 'big', isRight: false }
       ],
       desc: [
@@ -108,8 +108,8 @@ const defaultPortfolioData = {
       menuFontColor: '#f0f4f1',
       images: [
         { src: '/projects/election-analysis-2024/1.png', tag: 'big', isRight: false },
-        { src: '/projects/election-analysis-2024/2.png', tag: 'small', isRight: false },
-        { src: '/projects/election-analysis-2024/3.png', tag: 'small', isRight: true },
+        { src: '/projects/election-analysis-2024/2.png', tag: 'medium', isRight: false },
+        { src: '/projects/election-analysis-2024/3.png', tag: 'medium', isRight: true },
         { src: '/projects/election-analysis-2024/4.png', tag: 'big', isRight: false },
         { src: '/projects/election-analysis-2024/5.png', tag: 'medium', isRight: false },
         { src: '/projects/election-analysis-2024/6.png', tag: 'medium', isRight: false }
@@ -136,8 +136,8 @@ const defaultPortfolioData = {
       menuFontColor: '#f0f4f1',
       images: [
         { src: '/projects/movie-recommender/1.png', tag: 'big', isRight: false },
-        { src: '/projects/movie-recommender/2.png', tag: 'small', isRight: false },
-        { src: '/projects/movie-recommender/3.png', tag: 'small', isRight: true }
+        { src: '/projects/movie-recommender/2.png', tag: 'medium', isRight: false },
+        { src: '/projects/movie-recommender/3.png', tag: 'medium', isRight: true }
       ],
       desc: [
         'With thousands of titles on streaming platforms, users face choice fatigue finding movies that align with their specific taste in genres, cast, and storyline.',
@@ -148,6 +148,7 @@ const defaultPortfolioData = {
   ],
   experience: [
     {
+      id: 'edunet-shell-india',
       company: 'Edunet Foundation & Shell India',
       image: '/roles/1.png',
       imageBlur: '/roles/role-1-blur.webp',

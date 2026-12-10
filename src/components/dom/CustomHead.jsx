@@ -65,32 +65,38 @@ function CustomHead({
   canonicalPath,
   ogImage,
   extraSchema,
+  noindex = false,
 }) {
   const router = useRouter();
   const currentPath = canonicalPath || (router?.asPath ? router.asPath.split('?')[0] : '/');
   const fullUrl = `${SITE_URL}${currentPath === '/' ? '' : currentPath}`;
-  const fullOgImage = ogImage
-    ? (ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`)
-    : DEFAULT_OG_IMAGE;
+  let fullOgImage = DEFAULT_OG_IMAGE;
+  if (ogImage) {
+    fullOgImage = ogImage.startsWith('http')
+      ? ogImage
+      : `${SITE_URL}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+  }
 
   const baseSchemas = getBaseSchemas(fullUrl, fullOgImage);
   const schemasToRender = extraSchema
     ? [...baseSchemas, ...(Array.isArray(extraSchema) ? extraSchema : [extraSchema])]
     : baseSchemas;
 
+  const isProduction = process.env.NODE_ENV !== 'development';
+  let robotsContent = 'noindex, nofollow';
+  if (noindex) {
+    robotsContent = 'noindex, follow';
+  } else if (isProduction) {
+    robotsContent =
+      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  }
+
   return (
     <>
       <NextHead>
         <meta httpEquiv="x-ua-compatible" content="ie=edge" />
         <meta httpEquiv="x-dns-prefetch-control" content="on" />
-        <meta
-          name="robots"
-          content={
-            process.env.NODE_ENV !== 'development'
-              ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-              : 'noindex, nofollow'
-          }
-        />
+        <meta name="robots" content={robotsContent} />
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
@@ -164,6 +170,7 @@ function CustomHead({
         title={title}
         description={description}
         canonical={fullUrl}
+        noindex={noindex}
         openGraph={{
           url: fullUrl,
           title,
@@ -183,6 +190,7 @@ CustomHead.propTypes = {
   canonicalPath: PropTypes.string,
   ogImage: PropTypes.string,
   extraSchema: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
+  noindex: PropTypes.bool,
 };
 
 CustomHead.defaultProps = {
@@ -190,6 +198,7 @@ CustomHead.defaultProps = {
   canonicalPath: undefined,
   ogImage: undefined,
   extraSchema: undefined,
+  noindex: false,
 };
 
 export default CustomHead;

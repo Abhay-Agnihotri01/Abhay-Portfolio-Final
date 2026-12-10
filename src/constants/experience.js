@@ -2,6 +2,7 @@
 // and adapts to however many entries you give it.
 const experience = [
   {
+    id: 'edunet-shell-india',
     company: 'Edunet Foundation & Shell India',
     image: '/roles/1.png',
     imageBlur: '/roles/role-1-blur.webp',

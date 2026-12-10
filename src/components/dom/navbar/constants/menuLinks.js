@@ -12,6 +12,10 @@ const menuLinks = [
     href: '/projects',
   },
   {
+    title: 'Experience',
+    href: '/experience',
+  },
+  {
     title: 'Contact',
     href: undefined,
   },

@@ -42,8 +42,6 @@ if (typeof window !== 'undefined') {
 }
 
 function MyApp({ Component, pageProps, router }) {
-  const isAdminRoute = router?.pathname?.startsWith('/admin');
-
   const [lenis, setLenis, isAbout] = useStore(
     useShallow((state) => [state.lenis, state.setLenis, state.isAbout]),
   );
@@ -54,22 +52,10 @@ function MyApp({ Component, pageProps, router }) {
 
   useFoucFix();
   useScroll(() => {
-    if (!isAdminRoute) ScrollTrigger.update();
+    ScrollTrigger.update();
   });
 
   useIsomorphicLayoutEffect(() => {
-    if (isAdminRoute) {
-      document.body.classList.add('admin-body');
-      document.documentElement.classList.add('admin-html');
-      return () => {
-        document.body.classList.remove('admin-body');
-        document.documentElement.classList.remove('admin-html');
-      };
-    }
-
-    document.body.classList.remove('admin-body');
-    document.documentElement.classList.remove('admin-html');
-
     // eslint-disable-next-line no-shadow
     const lenis = new Lenis({
       smoothWheel: true,
@@ -86,16 +72,16 @@ function MyApp({ Component, pageProps, router }) {
       lenis.destroy();
       setLenis(null);
     };
-  }, [isAdminRoute]);
+  }, []);
 
   useIsomorphicLayoutEffect(() => {
-    if (lenis && !isAdminRoute) {
+    if (lenis) {
       ScrollTrigger.refresh();
     }
-  }, [lenis, isAdminRoute]);
+  }, [lenis]);
 
   useFrame((time) => {
-    if (lenis && !isAdminRoute) {
+    if (lenis) {
       lenis.raf(time);
     }
   }, 0);
@@ -134,10 +120,6 @@ function MyApp({ Component, pageProps, router }) {
     ),
     [isAbout],
   );
-
-  if (isAdminRoute) {
-    return <Component {...pageProps} router={router} />;
-  }
 
   return (
     <div className={styles.root}>
