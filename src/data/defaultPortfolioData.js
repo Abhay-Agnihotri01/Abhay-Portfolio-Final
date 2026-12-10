@@ -46,6 +46,7 @@ const defaultPortfolioData = {
       link: '/projects/linklytics',
       date: 'May 2025',
       liveLink: 'https://url-shortner-frontend-abhay.netlify.app/',
+      githubLink: 'https://github.com/Abhay-Agnihotri01/LinkLytics',
       company: 'Full Stack Personal Project',
       primary: '#2D2D2D',
       accentColor: '#f0f4f1',
@@ -72,6 +73,7 @@ const defaultPortfolioData = {
       link: '/projects/resumind',
       date: 'March 2025',
       liveLink: 'https://ai-resume-analyzer-main.vercel.app/',
+      githubLink: 'https://github.com/Abhay-Agnihotri01/ATS-Resume-Analyser',
       company: 'Full Stack AI based Personal Project',
       primary: '#263745',
       accentColor: '#f0f4f1',
@@ -99,6 +101,8 @@ const defaultPortfolioData = {
       date: 'May 2025',
       liveLink:
         'https://app.powerbi.com/view?r=eyJrIjoiZWY1ZWQwYmEtY2UxMi00OWUxLTlhOGEtMWExMWI3Y2ZhZDQ2IiwidCI6ImIyZTljYjQyLTUxMTktNDUxYi05NzI5LWYyNGE1NzEzNjk3MyJ9',
+      githubLink:
+        'https://github.com/Abhay-Agnihotri01/2024-election-result-analysis',
       company: 'Data Analytics & BI Project',
       primary: '#1f3a34',
       accentColor: '#f0f4f1',
@@ -127,6 +131,8 @@ const defaultPortfolioData = {
       link: '/projects/movie-recommender',
       date: 'July 2025',
       liveLink: 'https://movie-recommendor-system-abhay.streamlit.app/',
+      githubLink:
+        'https://github.com/Abhay-Agnihotri01/movie-recommendor-system',
       company: 'Machine Learning Personal Project',
       primary: '#1f3a34',
       accentColor: '#f0f4f1',

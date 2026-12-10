@@ -108,6 +108,7 @@ function Page({ id }) {
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'Web',
         image: currentProject.img,
+        codeRepository: currentProject.githubLink,
         author: {
           '@type': 'Person',
           name: 'Abhay Agnihotri',
